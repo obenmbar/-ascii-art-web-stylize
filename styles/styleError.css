@@ -29,6 +29,20 @@ p {
     width: clamp(200px, 20vw, 500px);
 }
 
+a {
+    text-decoration: none;
+    font-size: clamp(1.8rem, 3.8vw, 1.8rem);
+    color: #212C3A;
+    text-shadow: 2px 2px 2px #917DAA;
+    margin: 1em;
+}
+
+a:hover {
+    color: #e54c1c;
+    transform: scale(1.05);
+
+}
+
 @media (max-width: 480px) {
     body {
         padding: 1rem;
