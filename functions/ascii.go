@@ -9,13 +9,13 @@ import (
 // Ascii handles POST requests to generate ASCII art from input text and banner style.
 // It validates input, renders the output using a template, and returns the result.
 func Ascii(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost {
-		RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+	if r.URL.Path != "/ascii-art" {
+		RenderError(w, "Page Not Found", http.StatusNotFound)
 		return
 	}
 
-	if r.URL.Path != "/ascii-art" {
-		RenderError(w, "Page Not Found", http.StatusNotFound)
+	if r.Method != http.MethodPost {
+		RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
