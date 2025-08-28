@@ -23,6 +23,7 @@ p {
     color: #212C3A;
     text-shadow: 2px 2px 2px #917DAA;
     margin: 0 0 1.5em;
+    white-space: pre;
 }
 
 .character {
