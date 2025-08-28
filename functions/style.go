@@ -8,12 +8,12 @@ import (
 func Style(w http.ResponseWriter, r *http.Request) {
 	fileinfo, err := os.Stat(r.URL.Path[1:])
 	if err != nil {
-		RenderError(w,"Internal server error",http.StatusInternalServerError)
+		RenderError(w, "Internal server error", http.StatusInternalServerError)
 		return
 	}
 	if fileinfo.IsDir() {
-      RenderError(w,"Access denied",http.StatusForbidden)
-	  return
+		RenderError(w, "Access denied", http.StatusForbidden)
+		return
 	}
-	http.ServeFile(w,r,r.URL.Path)
+	http.ServeFile(w, r, r.URL.Path[1:])
 }
