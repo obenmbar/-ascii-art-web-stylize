@@ -11,6 +11,8 @@ type ErrorPage struct {
 	Message string
 }
 
+// RenderError renders a custom error page with the given status code and message.
+// It loads and executes the error template, then writes it to the response.
 func RenderError(w http.ResponseWriter, message string, code int) {
 	w.WriteHeader(code)
 
