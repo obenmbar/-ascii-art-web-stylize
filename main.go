@@ -7,6 +7,7 @@ import (
 	asciiart "asciiart/functions"
 )
 
+// main starts the HTTP server and sets up route handlers for the ASCII art web app.
 func main() {
 	http.HandleFunc("/styles/", asciiart.Style)
 	http.HandleFunc("/", asciiart.Home)
