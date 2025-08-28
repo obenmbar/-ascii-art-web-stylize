@@ -9,13 +9,13 @@ import (
 // Home handles GET requests to the root path and renders the main HTML template.
 // It validates the request method and path before serving the homepage.
 func Home(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+	if r.URL.Path != "/" {
+		RenderError(w, "Page Not Found", http.StatusNotFound)
 		return
 	}
 
-	if r.URL.Path != "/" {
-		RenderError(w, "Page Not Found", http.StatusNotFound)
+	if r.Method != http.MethodGet {
+		RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
